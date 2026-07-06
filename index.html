@@ -52,24 +52,29 @@ body{
 #app{
   max-width:520px; margin:0 auto;
   min-height:100vh; padding-bottom:40px;
-  background:transparent;
+  /* 背景のにぎやかな柄をやわらかく抑えて、文字とカードを読みやすくする半透明パネル */
+  background:rgba(255,249,242,.78);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  box-shadow:0 0 50px rgba(139,105,20,.10);
   position:relative;
   z-index:1;
 }
 
 /* ヘッダー */
 .header{
-  padding:14px 20px 10px;
-  background:linear-gradient(135deg, var(--peach), var(--orange-light));
+  padding:14px 20px 12px;
+  background:linear-gradient(135deg, var(--orange), var(--orange-deep));
   color:white;
   text-align:center;
   position:sticky; top:0; z-index:10;
+  box-shadow:0 2px 12px rgba(139,105,20,.18);
 }
 .header h1{
-  font-size:17px; font-weight:bold; letter-spacing:.5px;
-  text-shadow:0 1px 2px rgba(0,0,0,.1);
+  font-size:18px; font-weight:bold; letter-spacing:.5px;
+  text-shadow:0 1px 3px rgba(107,79,16,.35);
 }
-.header .sub{ font-size:11px; opacity:.95; margin-top:3px; }
+.header .sub{ font-size:12px; opacity:1; margin-top:4px; text-shadow:0 1px 2px rgba(107,79,16,.3); }
 .progress{
   height:8px; background:rgba(255,255,255,.3);
   border-radius:4px; margin-top:8px;
@@ -430,16 +435,16 @@ body{
   box-shadow:0 4px 12px rgba(255,228,132,.4);
 }
 
-/* 戻るボタン（質問画面用） */
+/* 戻るボタン（質問画面用）＝ヘッダー直下の左上に控えめに配置 */
 .back-btn{
-  display:block; margin:20px auto 0;
-  padding:8px 20px;
-  background:white;
+  padding:6px 14px;
+  background:rgba(255,255,255,.85);
   border:2px solid var(--beige-dark);
   color:var(--gray);
   border-radius:20px;
   font-size:12px; cursor:pointer;
   font-family:inherit;
+  box-shadow:0 2px 6px rgba(139,105,20,.10);
 }
 
 /* 紙吹雪 */
@@ -902,7 +907,7 @@ function showResult(){
     },
     s15: {
       name: '15cm', label: '手のひらサイズ全身作品',
-      price: '¥50,000〜',
+      price: '¥55,000〜',
       comment: 'いつもそばに置ける、ちょうどいい温もりサイズ。手に取って感触を楽しんでも可愛い🫶',
       samples: [
         'gallery/sample_15cm01.jpg',
@@ -985,7 +990,7 @@ async function copyAndDM(){
 
   const config = {
     s10: 'フレーム（10cm・¥30,000〜）',
-    s15: '手のひらサイズ（15cm・¥50,000〜）',
+    s15: '手のひらサイズ（15cm・¥55,000〜）',
     s30: '全身サイズ（30cm・¥80,000〜）',
   };
   const scores2 = calcScores();
